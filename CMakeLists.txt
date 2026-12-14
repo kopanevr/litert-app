@@ -8,7 +8,10 @@ SET(LITERT_CC_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/litert_cc_sdk")
 
 add_executable(litert_app src/main.cpp)
 
-target_include_directories(litert_app PRIVATE "${LITERT_CC_SDK_DIR}/include")
+target_include_directories(litert_app PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    "${LITERT_CC_SDK_DIR}/include"
+)
 
 find_library(LITERT_LIB
     NAMES LiteRt
@@ -17,4 +20,6 @@ find_library(LITERT_LIB
     REQUIRED
 )
 
-target_link_libraries(litert_app PRIVATE "${LITERT_LIB}")
+target_link_libraries(litert_app PRIVATE
+    "${LITERT_LIB}"
+)
